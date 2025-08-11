@@ -1,0 +1,32 @@
+services:
+  # Frontend service
+  - type: web
+    name: hctech-frontend
+    env: static
+    rootDir: ./Ghost
+    buildCommand: npm run build
+    staticPublishPath: ./dist
+    domains:
+      - ghost.id.vn
+    envVars:
+      - key: NODE_VERSION
+        value: 16.14.0
+      - key: REACT_APP_API_URL
+        value: https://hctech-backend.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+  # Backend service
+  - type: web
+    name: hctech-backend
+    env: node
+    rootDir: ./TLCN-backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 16.14.0
+      - key: NODE_ENV
+        value: production
